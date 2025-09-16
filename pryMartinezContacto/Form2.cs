@@ -17,7 +17,7 @@ namespace pryMartinezContacto
             InitializeComponent();
         }
         int indice;
-        string[] vecNombre = new string[3];
+       public string[] vecNombre = new string[3];
 
 
         private void lblContacto_Click(object sender, EventArgs e)
@@ -32,9 +32,9 @@ namespace pryMartinezContacto
 
         private void Form2_Load(object sender, EventArgs e)
         {
-            vecNombre[0] = "Juan";
-            vecNombre[1] = "Elisa";
-            vecNombre[2] = "Catalina";
+           // vecNombre[0] = "Juan";
+          //  vecNombre[1] = "Elisa";
+          //  vecNombre[2] = "Catalina";
 
             lblContacto.Text = vecNombre[0];
         }
@@ -48,6 +48,10 @@ namespace pryMartinezContacto
             {
                 btnSeguir.Enabled = false;
             }
+            else
+            {
+                btnRegresar.Enabled = true;
+            }
 
         }
 
@@ -55,6 +59,14 @@ namespace pryMartinezContacto
         {
             indice--;
             lblContacto.Text = vecNombre[indice];
+            if (indice == 0)
+            {
+                btnRegresar.Enabled = false;
+            }
+            else
+            {
+                btnSeguir.Enabled = true;
+            }
         }
     }
 }
