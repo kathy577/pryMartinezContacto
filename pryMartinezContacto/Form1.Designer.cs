@@ -32,16 +32,20 @@
             lblNumero = new Label();
             btnAgendar = new Button();
             btnCancelar = new Button();
-            textBox1 = new TextBox();
+            txtContacto = new TextBox();
             label1 = new Label();
             label2 = new Label();
-            listBox1 = new ListBox();
+            lstResumen = new ListBox();
+            btnVerContactos = new Button();
+            lblResultadoCantidad = new Label();
+            lblResultadoFechaHora = new Label();
+            txtNumero = new MaskedTextBox();
             SuspendLayout();
             // 
             // lblContacto
             // 
             lblContacto.AutoSize = true;
-            lblContacto.Location = new Point(36, 38);
+            lblContacto.Location = new Point(31, 35);
             lblContacto.Name = "lblContacto";
             lblContacto.Size = new Size(56, 15);
             lblContacto.TabIndex = 0;
@@ -50,11 +54,11 @@
             // lblNumero
             // 
             lblNumero.AutoSize = true;
-            lblNumero.Location = new Point(36, 112);
+            lblNumero.Location = new Point(36, 88);
             lblNumero.Name = "lblNumero";
             lblNumero.Size = new Size(51, 15);
             lblNumero.TabIndex = 1;
-            lblNumero.Text = "Numero";
+            lblNumero.Text = "Número";
             // 
             // btnAgendar
             // 
@@ -68,7 +72,7 @@
             // 
             // btnCancelar
             // 
-            btnCancelar.Location = new Point(56, 158);
+            btnCancelar.Location = new Point(133, 158);
             btnCancelar.Name = "btnCancelar";
             btnCancelar.Size = new Size(85, 28);
             btnCancelar.TabIndex = 3;
@@ -76,17 +80,17 @@
             btnCancelar.UseVisualStyleBackColor = true;
             btnCancelar.Click += button2_Click;
             // 
-            // textBox1
+            // txtContacto
             // 
-            textBox1.Location = new Point(133, 35);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(145, 23);
-            textBox1.TabIndex = 4;
+            txtContacto.Location = new Point(133, 35);
+            txtContacto.Name = "txtContacto";
+            txtContacto.Size = new Size(145, 23);
+            txtContacto.TabIndex = 4;
             // 
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(37, 353);
+            label1.Location = new Point(22, 326);
             label1.Name = "label1";
             label1.Size = new Size(55, 15);
             label1.TabIndex = 5;
@@ -95,36 +99,77 @@
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(36, 397);
+            label2.Location = new Point(22, 368);
             label2.Name = "label2";
             label2.Size = new Size(70, 15);
             label2.TabIndex = 6;
             label2.Text = "Feha y Hora";
             // 
-            // listBox1
+            // lstResumen
             // 
-            listBox1.FormattingEnabled = true;
-            listBox1.ItemHeight = 15;
-            listBox1.Location = new Point(37, 227);
-            listBox1.Name = "listBox1";
-            listBox1.Size = new Size(286, 94);
-            listBox1.TabIndex = 7;
+            lstResumen.FormattingEnabled = true;
+            lstResumen.ItemHeight = 15;
+            lstResumen.Location = new Point(22, 205);
+            lstResumen.Name = "lstResumen";
+            lstResumen.Size = new Size(286, 94);
+            lstResumen.TabIndex = 7;
+            // 
+            // btnVerContactos
+            // 
+            btnVerContactos.Location = new Point(12, 158);
+            btnVerContactos.Name = "btnVerContactos";
+            btnVerContactos.Size = new Size(96, 26);
+            btnVerContactos.TabIndex = 8;
+            btnVerContactos.Text = "Ver Contactos";
+            btnVerContactos.UseVisualStyleBackColor = true;
+            btnVerContactos.Click += btnVerContactos_Click;
+            // 
+            // lblResultadoCantidad
+            // 
+            lblResultadoCantidad.AutoSize = true;
+            lblResultadoCantidad.Location = new Point(140, 328);
+            lblResultadoCantidad.Name = "lblResultadoCantidad";
+            lblResultadoCantidad.Size = new Size(0, 15);
+            lblResultadoCantidad.TabIndex = 9;
+            // 
+            // lblResultadoFechaHora
+            // 
+            lblResultadoFechaHora.AutoSize = true;
+            lblResultadoFechaHora.Location = new Point(145, 368);
+            lblResultadoFechaHora.Name = "lblResultadoFechaHora";
+            lblResultadoFechaHora.Size = new Size(0, 15);
+            lblResultadoFechaHora.TabIndex = 10;
+            // 
+            // txtNumero
+            // 
+            txtNumero.Location = new Point(133, 93);
+            txtNumero.Mask = "(999)000-0000";
+            txtNumero.Name = "txtNumero";
+            txtNumero.Size = new Size(145, 23);
+            txtNumero.TabIndex = 11;
+            txtNumero.MaskInputRejected += txtNumero_MaskInputRejected;
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(344, 450);
-            Controls.Add(listBox1);
+            ClientSize = new Size(344, 418);
+            Controls.Add(txtNumero);
+            Controls.Add(lblResultadoFechaHora);
+            Controls.Add(lblResultadoCantidad);
+            Controls.Add(btnVerContactos);
+            Controls.Add(lstResumen);
             Controls.Add(label2);
             Controls.Add(label1);
-            Controls.Add(textBox1);
+            Controls.Add(txtContacto);
             Controls.Add(btnCancelar);
             Controls.Add(btnAgendar);
             Controls.Add(lblNumero);
             Controls.Add(lblContacto);
             Name = "Form1";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "Inicio";
+            Load += Form1_Load;
             ResumeLayout(false);
             PerformLayout();
         }
@@ -135,9 +180,13 @@
         private Label lblNumero;
         private Button btnAgendar;
         private Button btnCancelar;
-        private TextBox textBox1;
+        private TextBox txtContacto;
         private Label label1;
         private Label label2;
-        private ListBox listBox1;
+        private ListBox lstResumen;
+        private Button btnVerContactos;
+        private Label lblResultadoCantidad;
+        private Label lblResultadoFechaHora;
+        private MaskedTextBox txtNumero;
     }
 }
